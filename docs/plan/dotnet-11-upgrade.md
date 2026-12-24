@@ -36,6 +36,15 @@ Upgrade every one of the 21 projects in `LemonBot.slnx` from `net10.0` to `net11
 4. Use each package's own release numbering. Do not assign version 11 to Aspire, Azure SDKs, Microsoft.Identity.Web, Fluent UI, Microsoft.NET.Test.Sdk, xUnit, or coverage tooling merely because the target framework is .NET 11.
 5. Establish whether Aspire's existing SDK and container publishing support `net11.0`. Report an actual unsupported capability as a blocker rather than suppressing errors or silently redesigning the AppHost.
 
+#### Step 1 baseline (2026-12-24)
+
+- The working tree was clean; the solution contains 21 projects and selects SDK `11.0.101`. Baseline restore and build succeeded with 45 build warnings, including NuGet vulnerability advisories, nullable warnings, and Aspire SDK/`AddProject` deprecations.
+- Core tests: 111 passed, 2 skipped. The CMS API test project exited successfully but discovered no tests; it provides no behavioral coverage yet.
+- Captured direct and transitive package inventories and full baseline logs in the session artifacts. Stable updates available for framework-aligned ASP.NET Core/EF Core packages are `11.0.1`; Http.Resilience and ServiceDiscovery packages have `11.1.0`. Recheck package versions during implementation.
+- Existing third-party assets include .NET 8/9/10 or .NET Standard targets. The current Aspire AppHost package includes a `net11.0` asset. An isolated copy of all 21 projects, retargeted to `net11.0` without updating package references, restored and built successfully, and its core tests also passed (111 passed, 2 skipped). This establishes restore/build compatibility only, not behavioral compatibility with the planned package upgrades.
+- Aspire `17.0.2` enumerated the isolated .NET 11 AppHost's Azure publishing pipeline. No pipeline steps, container builds, runtime smoke tests, or deployments were executed, so publishing and runtime compatibility remain to be verified in step 6.
+- The installed `azd` is `1.22.5` and reports a newer release; its suitability for this AppHost remains unverified. No unsupported dependency has been established from the checks so far.
+
 ### 2. Retarget the 21 solution projects
 
 Change only `TargetFramework` to `net11.0` in the following project groups, preserving current SDKs, project references, resource-generation metadata, and other properties:
