@@ -43,7 +43,7 @@ public partial class ContentForm<TContent>
 
         try
         {
-            if (!editContext.Validate())
+            if (!await editContext.ValidateAsync())
             {
                 return;
             }

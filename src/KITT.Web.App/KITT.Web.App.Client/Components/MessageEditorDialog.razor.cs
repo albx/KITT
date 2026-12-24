@@ -35,7 +35,7 @@ public partial class MessageEditorDialog
 
         try
         {
-            if (!context.Validate())
+            if (!await context.ValidateAsync())
             {
                 return;
             }

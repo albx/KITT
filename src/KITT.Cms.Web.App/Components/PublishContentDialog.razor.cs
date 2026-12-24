@@ -31,7 +31,7 @@ public partial class PublishContentDialog(
 
     private async Task PublishContentAsync()
     {
-        if (!context.Validate())
+        if (!await context.ValidateAsync())
         {
             return;
         }
