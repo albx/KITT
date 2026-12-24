@@ -18,9 +18,9 @@
     <PackageReference Include="Microsoft.FluentUI.AspNetCore.Components.Icons" Version="4.14.4" />
     <PackageReference Include="Microsoft.Identity.Web.DownstreamApi" Version="4.15.0" />
     <PackageReference Include="MinimalApis.Extensions" Version="0.11.0" />
-	<PackageReference Include="Microsoft.AspNetCore.Components.WebAssembly.Server" Version="10.0.12" />
-    <PackageReference Include="Microsoft.Extensions.Caching.SqlServer" Version="10.0.12" />
-    <PackageReference Include="Microsoft.Extensions.ServiceDiscovery.Yarp" Version="10.10.0" />
-	<PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="10.0.12" />
+	<PackageReference Include="Microsoft.AspNetCore.Components.WebAssembly.Server" Version="11.0.1" />
+    <PackageReference Include="Microsoft.Extensions.Caching.SqlServer" Version="11.0.1" />
+    <PackageReference Include="Microsoft.Extensions.ServiceDiscovery.Yarp" Version="11.1.0" />
+	<PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="11.0.1" />
   </ItemGroup>
 </Project>

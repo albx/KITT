@@ -68,6 +68,15 @@ Keep the source/test projects outside the solution untouched.
 4. Resolve new package downgrade conflicts through relevant direct references; do not suppress NU1605 or broadly upgrade unrelated packages.
 5. Preserve third-party versions that work on .NET 11. If a necessary third-party upgrade changes behavior, document the exact compatibility fix and add focused regression tests.
 
+#### Step 3 results
+
+- Updated solution-scoped ASP.NET Core and EF Core package references, including test providers and hosting packages, to `11.0.1`. EF Core runtime, SQL Server, InMemory, Design, and Tools are aligned at `11.0.1`; Http.Resilience, ServiceDiscovery, and ServiceDiscovery.Yarp are aligned at `11.1.0`.
+- Removed `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.Options`, and `Microsoft.Extensions.Hosting.Abstractions` references after .NET 11 restore reported NU1510; all projects still compile with the framework-provided assemblies.
+- Updated the installed global `dotnet-ef` tool from `10.0.7` to `11.0.1`.
+- Restore and Release solution build succeeded with no errors. The build reports 24 warnings: existing Aspire SDK deprecation and NuGet vulnerability advisories for transitive packages including Microsoft.Bcl.Cryptography, Microsoft.Identity.Web, System.Security.Cryptography.Pkcs/Xml, and YamlDotNet. No NU1510 or package downgrade warnings remain.
+- Core tests: 111 passed, 2 skipped. The CMS API test project still discovers no tests.
+- Remaining .NET 9 package references are confined to the five projects excluded from `LemonBot.slnx`; they were left unchanged.
+
 ### 4. Address only applicable runtime/API compatibility changes
 
 1. Review official .NET 11, ASP.NET Core 11, and EF Core 11 breaking changes against actual code usage.
