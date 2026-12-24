@@ -178,7 +178,7 @@ namespace KITT.Cms.Web.App.Resources.Pages.Blog {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to {0} streamings.
+        ///   Looks up a localized string similar to {0} posts.
         /// </summary>
         internal static string PaginationItemsNumberText {
             get {

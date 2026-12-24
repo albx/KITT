@@ -88,20 +88,20 @@ namespace KITT.Cms.Web.App.Resources.Components {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Content published successfully!.
-        /// </summary>
-        internal static string PublishContentSuccessMessage {
-            get {
-                return ResourceManager.GetString("PublishContentSuccessMessage", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to An error occurred while publishing the content..
         /// </summary>
         internal static string PublishContentErrorMessage {
             get {
                 return ResourceManager.GetString("PublishContentErrorMessage", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Content published successfully!.
+        /// </summary>
+        internal static string PublishContentSuccessMessage {
+            get {
+                return ResourceManager.GetString("PublishContentSuccessMessage", resourceCulture);
             }
         }
     }
