@@ -82,7 +82,7 @@ jobs:
     - name: Setup .NET
       uses: actions/setup-dotnet@v4
       with:
-        dotnet-version: '9.0.x'
+        dotnet-version: '11.0.x'
 
     - name: Azure Login
       uses: azure/login@v1
@@ -301,7 +301,7 @@ L'utente ha richiesto di evitare i Dockerfile e utilizzare le funzionalità nati
 <Project Sdk="Microsoft.NET.Sdk.Web">
 
   <PropertyGroup>
-    <TargetFramework>net9.0</TargetFramework>
+    <TargetFramework>net11.0</TargetFramework>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
     
@@ -309,7 +309,7 @@ L'utente ha richiesto di evitare i Dockerfile e utilizzare le funzionalità nati
     <EnableSdkContainerSupport>true</EnableSdkContainerSupport>
     <ContainerImageName>kitt-webapp</ContainerImageName>
     <ContainerImageTag>latest</ContainerImageTag>
-    <ContainerBaseImage>mcr.microsoft.com/dotnet/aspnet:9.0</ContainerBaseImage>
+    <ContainerBaseImage>mcr.microsoft.com/dotnet/aspnet:11.0</ContainerBaseImage>
     <ContainerWorkingDirectory>/app</ContainerWorkingDirectory>
   </PropertyGroup>
 
@@ -322,7 +322,7 @@ L'utente ha richiesto di evitare i Dockerfile e utilizzare le funzionalità nati
 <Project Sdk="Microsoft.NET.Sdk.Web">
 
   <PropertyGroup>
-    <TargetFramework>net9.0</TargetFramework>
+    <TargetFramework>net11.0</TargetFramework>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
     
@@ -330,7 +330,7 @@ L'utente ha richiesto di evitare i Dockerfile e utilizzare le funzionalità nati
     <EnableSdkContainerSupport>true</EnableSdkContainerSupport>
     <ContainerImageName>kitt-cms-api</ContainerImageName>
     <ContainerImageTag>latest</ContainerImageTag>
-    <ContainerBaseImage>mcr.microsoft.com/dotnet/aspnet:9.0</ContainerBaseImage>
+    <ContainerBaseImage>mcr.microsoft.com/dotnet/aspnet:11.0</ContainerBaseImage>
     <ContainerWorkingDirectory>/app</ContainerWorkingDirectory>
   </PropertyGroup>
 
@@ -343,7 +343,7 @@ L'utente ha richiesto di evitare i Dockerfile e utilizzare le funzionalità nati
 <Project Sdk="Microsoft.NET.Sdk.Web">
 
   <PropertyGroup>
-    <TargetFramework>net9.0</TargetFramework>
+    <TargetFramework>net11.0</TargetFramework>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
     
@@ -351,7 +351,7 @@ L'utente ha richiesto di evitare i Dockerfile e utilizzare le funzionalità nati
     <EnableSdkContainerSupport>true</EnableSdkContainerSupport>
     <ContainerImageName>kitt-proposals-api</ContainerImageName>
     <ContainerImageTag>latest</ContainerImageTag>
-    <ContainerBaseImage>mcr.microsoft.com/dotnet/aspnet:9.0</ContainerBaseImage>
+    <ContainerBaseImage>mcr.microsoft.com/dotnet/aspnet:11.0</ContainerBaseImage>
     <ContainerWorkingDirectory>/app</ContainerWorkingDirectory>
   </PropertyGroup>
 
@@ -430,7 +430,7 @@ jobs:
     - name: Setup .NET
       uses: actions/setup-dotnet@v4
       with:
-        dotnet-version: '9.0.x'
+        dotnet-version: '11.0.x'
 
     - name: Azure Login
       uses: azure/login@v1
@@ -579,7 +579,7 @@ Aggiungi ai file `.csproj` delle applicazioni web:
   <EnableSdkContainerSupport>true</EnableSdkContainerSupport>
   <ContainerImageName>kitt-webapp</ContainerImageName> <!-- Cambia per ogni progetto -->
   <ContainerImageTag>latest</ContainerImageTag>
-  <ContainerBaseImage>mcr.microsoft.com/dotnet/aspnet:9.0</ContainerBaseImage>
+  <ContainerBaseImage>mcr.microsoft.com/dotnet/aspnet:11.0</ContainerBaseImage>
   <ContainerWorkingDirectory>/app</ContainerWorkingDirectory>
 </PropertyGroup>
 ```

@@ -14,14 +14,14 @@ Upgrade every one of the 21 projects in `LemonBot.slnx` from `net10.0` to `net11
 
 ## Current state and evidence
 
-- All 21 solution projects target `net10.0`. The other five source/test projects target `net8.0`.
+- All 21 solution projects target `net11.0`. The other five source/test projects remain on `net8.0`.
 - SDK `11.0.101` and runtime `11.0.1` are installed locally. No repository `global.json`, central package manifest, or Directory.Build files were discovered.
 - `KITT.AppHost` uses `Aspire.AppHost.Sdk/17.0.2`; first-party Aspire integrations and `aspire.config.json` also use 17.0.2.
 - The AppHost orchestrates CMS API, Proposals API, the Blazor web application, and a local-only seeder. It publishes the three application services to Azure Container Apps.
 - ASP.NET Core and EF Core references mostly use `10.0.12`; Hosting references use `10.0.15`. ServiceDiscovery, Http.Resilience, and ServiceDiscovery.Yarp use `10.10.0`.
 - NuGet currently publishes stable `11.0.1` for EF Core, ASP.NET Core WebAssembly, Hosting.Abstractions, and EF Design, and `11.1.0` for ServiceDiscovery, Http.Resilience, and ServiceDiscovery.Yarp. Recheck individual package IDs when implementing; independent release families must not be mechanically assigned the same version.
-- `.github\workflows\azure-dev.yml` selects .NET 10 in two places and installs `dotnet-ef` without a version. `.github\workflows\code-analysis.yml` selects .NET 9 and uses older setup/CodeQL actions.
-- `azure.yaml` delegates deployment to the AppHost; no repository Dockerfiles were discovered. `docs\deploy-instructions.md` contains historical .NET 9 container/setup examples.
+- `.github\workflows\azure-dev.yml` selects the `11.0.x` SDK and pins `dotnet-ef` 11.0.1. `.github\workflows\code-analysis.yml` selects `11.0.x`, uses setup-dotnet v4 and CodeQL v3, and explicitly restores/builds the solution.
+- `azure.yaml` delegates deployment to the AppHost; no repository Dockerfiles were discovered. `docs\deploy-instructions.md` and `README.md` contain .NET 11 SDK/container prerequisites.
 - The web host explicitly configures `UseAntiforgery`, OpenID Connect, downstream API token acquisition, distributed SQL token caching, WebAssembly interactivity, and service-discovery forwarding.
 - Both APIs use `AddValidation`, `AddOpenApi`, and development OpenAPI endpoints. The seeder calls `Database.MigrateAsync`; EF Core uses SQL Server. Existing tests use the EF InMemory provider and API test hosting.
 - The working tree was clean during planning. Recheck before implementation and preserve any subsequently introduced user changes.
@@ -59,6 +59,12 @@ Change only `TargetFramework` to `net11.0` in the following project groups, pres
 | Tests | KITT.Cms.Web.Api.Test, KITT.Core.Test, KITT.Web.Testing |
 
 Keep the source/test projects outside the solution untouched.
+
+#### Step 2 results
+
+- The 21 projects in `LemonBot.slnx` are retargeted to `net11.0`.
+- The five excluded projects remain on `net8.0` and no project was added to the solution.
+- No `global.json` was added.
 
 ### 3. Align framework-dependent packages and EF tooling
 
@@ -106,6 +112,14 @@ Keep the source/test projects outside the solution untouched.
 6. Verify generated SDK/container artifacts select .NET 11 runtime images for each application service, preserving process user, ports, resource references, environment configuration, and scaling settings.
 7. Update relevant SDK/container instructions in `docs\deploy-instructions.md` and add concise .NET 11 prerequisites to `README.md`, without rewriting unrelated historical guidance.
 
+#### Step 5 results
+
+- `.github\workflows\azure-dev.yml` now uses `11.0.x` in both jobs, pins `dotnet-ef` to `11.0.1`, and restores/builds/tests the solution before deployment.
+- `.github\workflows\code-analysis.yml` now uses .NET `11.0.x`, setup-dotnet v4, and CodeQL v3; restore/build is explicit instead of relying on autobuild.
+- `README.md` and `docs\deploy-instructions.md` now document .NET 11 SDK/container usage.
+- `azure.yaml` was unchanged because the existing AppHost delegation remains suitable and no proven compatibility issue requires a change.
+- This step covers CI/prerequisite edits only; GitHub Actions, Azure provisioning/deployment, image pushes, and live database updates were not executed.
+
 ### 6. Verification and acceptance
 
 - `dotnet restore LemonBot.slnx`
@@ -121,7 +135,18 @@ Keep the source/test projects outside the solution untouched.
 - Assert every solution target is `net11.0`, framework references are coherent, CI targets .NET 11, and the five excluded projects remain unchanged.
 - Report new or remaining advisories/deprecations separately; do not imply that a framework migration removes all vulnerabilities.
 
+#### Step 6 progress
+
+- Completed: Release restore/build of `LemonBot.slnx` succeeded with 34 warnings and no errors.
+- Completed: core tests passed (111 passed, 2 skipped).
+- Completed: the CMS API test project builds, but discovers no tests.
+- Completed: implementation diff scope was reviewed for the CI and documentation changes.
+- Remaining: final artifact/container generation, exact AppHost readiness smoke test, authenticated end-to-end Entra and downstream forwarding checks, deployment-database compatibility/TLS confirmation, and final acceptance review.
+- Remaining validation blockers must remain explicit and must not be reported as successful completion.
+
 ## Acceptance criteria
+
+**Current status:** Steps 1-5 are implemented and recorded. Step 6 has only partial local verification; the acceptance criteria below are not yet fully met.
 
 All 21 projects restore/build on an 11.0 SDK, both executable test suites pass, applicable runtime behavior is preserved, and CI/deployment tooling targets .NET 11. No older-framework exception is allowed for an included project. Unsupported dependencies or unavailable required validation are explicit blockers, not successful completion. No unrelated refactor, global.json, Azure deployment, live schema mutation, or excluded-project migration is introduced.
 

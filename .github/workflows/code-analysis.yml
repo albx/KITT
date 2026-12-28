@@ -7,7 +7,7 @@ on:
     branches: [main]
     
 env:
-  DOTNET_VERSION: 9.0.x
+  DOTNET_VERSION: 11.0.x
     
 jobs:
   analyze:
@@ -19,20 +19,23 @@ jobs:
         
     steps:
       - name: Setup .NET
-        uses: actions/setup-dotnet@v3
+        uses: actions/setup-dotnet@v4
         with:
           dotnet-version: ${{ env.DOTNET_VERSION }}
       - name: Checkout
-        uses: actions/checkout@v3
+        uses: actions/checkout@v4
         with:
           fetch-depth: 2
       - name: Initialize CodeQL
-        uses: github/codeql-action/init@v2
+        uses: github/codeql-action/init@v3
         with:
           languages: ${{ matrix.language }}
 
-      - name: Autobuild
-        uses: github/codeql-action/autobuild@v2
+      - name: Restore
+        run: dotnet restore LemonBot.slnx
+
+      - name: Build
+        run: dotnet build LemonBot.slnx --no-restore -c Release
 
       - name: Perform CodeQL Analysis
-        uses: github/codeql-action/analyze@v2
+        uses: github/codeql-action/analyze@v3
