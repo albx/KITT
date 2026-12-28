@@ -41,7 +41,7 @@ public partial class ChannelFormPanel(
 
         try
         {
-            if (!context.Validate())
+            if (!await context.ValidateAsync())
             {
                 return;
             }

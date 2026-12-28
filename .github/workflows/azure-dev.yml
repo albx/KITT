@@ -14,24 +14,24 @@ permissions:
   contents: read
 
 env:
-  DOTNET_VERSION: 10.0.x
+  DOTNET_VERSION: 11.0.x
 
 jobs:
   update-database:
     runs-on: ubuntu-latest
     needs: build
     steps:
-    - uses: actions/checkout@v2
+    - uses: actions/checkout@v4
     - name: Setup .NET Core
-      uses: actions/setup-dotnet@v1
+      uses: actions/setup-dotnet@v4
       with:
         dotnet-version: ${{ env.DOTNET_VERSION }}
     - name: Restore
-      run: dotnet restore
+      run: dotnet restore LemonBot.slnx
     - name: Install Entity Framework Core tools
       run: |
           dotnet new tool-manifest
-          dotnet tool install dotnet-ef
+          dotnet tool install dotnet-ef --version 11.0.1
     - name: Generate SQL script
       run: dotnet ef migrations script --idempotent -p ./src/KITT.Core/KITT.Core.csproj -s ./src/KITT.Support.Seeder/KITT.Support.Seeder.csproj  -o ./scripts/update-database.sql
     - name: Azure login
@@ -59,8 +59,19 @@ jobs:
       - name: Setup .NET
         uses: actions/setup-dotnet@v4
         with:
-          dotnet-version: | 
-            10.x.x
+          dotnet-version: ${{ env.DOTNET_VERSION }}
+
+      - name: Restore
+        run: dotnet restore LemonBot.slnx
+
+      - name: Build
+        run: dotnet build LemonBot.slnx --no-restore -c Release
+
+      - name: Test core
+        run: dotnet test tests/KITT.Core.Test/KITT.Core.Test.csproj --no-build -c Release
+
+      - name: Test CMS API
+        run: dotnet test tests/KITT.Cms.Web.Api.Test/KITT.Cms.Web.Api.Test.csproj --no-build -c Release
 
       - name: Log in with Azure (Federated Credentials)
         run: |
