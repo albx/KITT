@@ -100,7 +100,7 @@ Keep the source/test projects outside the solution untouched.
 - An isolated AppHost copy with separate disposable SQL/Azurite volumes and placeholder identity parameters reached healthy service states. Its SQL Server 2022 database applied all ten migrations and created the token-cache table; a second seeder run finished successfully with no pending migrations. The EF 11 tool also discovered all migrations and generated an idempotent script without connecting to a database.
 - Representative streaming, blog and proposal list queries returned expected results with test data against that SQL Server at database compatibility levels 160 and 150. The connection used encryption with `TrustServerCertificate=True`; certificate-chain validation and the actual deployment database's compatibility level remain unverified. These checks do not prove compatibility for every query or SQL Server version.
 - Both development API OpenAPI endpoints produced version 3.2.0 documents. Anonymous and invalid-bearer requests to protected API list endpoints returned 401. The web host retains `UseAntiforgery`; same-origin and cross-site form posts without tokens both returned 400.
-- **Still blocked:** real Entra sign-in/callback, valid-token antiforgery behavior, authenticated API forwarding, and authenticated Blazor navigation, editing, localization and third-party components were not verified. The isolated run used a placeholder tenant, so its sign-in challenge failed. The CMS API integration-test project still contains no discoverable tests. Confirm the deployment database's compatibility level and SQL authentication/TLS requirements before release.
+- Manual Entra ID login and sign-in callback testing succeeded. Valid-token antiforgery behavior, authenticated API forwarding, and authenticated Blazor navigation, editing, localization and third-party components still require end-to-end verification. The isolated placeholder-tenant run remains unsuitable for authentication coverage. The CMS API integration-test project still contains no discoverable tests. Confirm the deployment database's compatibility level and SQL authentication/TLS requirements before release.
 
 ### 5. Update CI and deployment prerequisites
 
@@ -141,7 +141,7 @@ Keep the source/test projects outside the solution untouched.
 - Completed: core tests passed (111 passed, 2 skipped).
 - Completed: the CMS API test project builds, but discovers no tests.
 - Completed: implementation diff scope was reviewed for the CI and documentation changes.
-- Remaining: final artifact/container generation, exact AppHost readiness smoke test, authenticated end-to-end Entra and downstream forwarding checks, deployment-database compatibility/TLS confirmation, and final acceptance review.
+- Remaining: final artifact/container generation, exact AppHost readiness smoke test, valid-token antiforgery and authenticated downstream forwarding checks, deployment-database compatibility/TLS confirmation, and final acceptance review.
 - Remaining validation blockers must remain explicit and must not be reported as successful completion.
 
 ## Acceptance criteria
