@@ -4,7 +4,7 @@ KITT is a content-management system for streaming creators. It manages livestrea
 
 ## Build and test
 
-`LemonBot.slnx` is the main solution; its projects target .NET 10. Run commands from the repository root:
+`LemonBot.slnx` is the main solution; its projects target .NET 11. Run commands from the repository root:
 
 ```powershell
 dotnet restore LemonBot.slnx

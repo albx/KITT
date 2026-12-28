@@ -325,15 +325,15 @@ playwright-cli delete-data
 
 ## URLs with `&` on Windows
 
-On Windows, `cmd.exe` and PowerShell treat `&` as a command separator, so URLs with multiple query parameters get truncated before `playwright-cli` runs. Escape `&` with `^&` in `cmd.exe`, or use `--%` in PowerShell:
+Quote URLs containing `&` in both `cmd.exe` and PowerShell. Do not add `^` inside a quoted URL, as it changes the query string in `cmd.exe`.
 
-```batch
-playwright-cli goto "https://example.com/?a=1^&b=2"
-```
+In `cmd.exe`:
 
-```powershell
-playwright-cli --% goto "https://example.com/?a=1&b=2"
-```
+    playwright-cli goto "https://example.com/?a=1&b=2"
+
+In PowerShell:
+
+    playwright-cli goto "https://example.com/?a=1&b=2"
 
 ## Snapshots
 
@@ -389,7 +389,7 @@ playwright-cli snapshot --boxes
 # search a large snapshot instead of capturing it all — returns matching nodes
 # with 3 lines of context around each match (like grep -C)
 playwright-cli find "Add to cart"
-playwright-cli find --regex "\\$[0-9]+\\.[0-9]{2}"
+playwright-cli find --regex '\$[0-9]+\.[0-9]{2}'
 ```
 
 ## Targeting elements
